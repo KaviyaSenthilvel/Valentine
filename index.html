@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>For My Valentine 💖</title>
+
+<style>
+    :root {
+        --pink: #ff4d6d;
+        --light: #fff0f3;
+        --dark-pink: #c9184a;
+    }
+
+    body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        width: 100vw;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #ffe5ec, #ffc2d1);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        overflow-x: hidden;
+        touch-action: manipulation;
+        position: relative;
+    }
+
+    .bg-heart {
+        position: absolute;
+        color: rgba(255, 77, 109, 0.3);
+        font-size: 20px;
+        pointer-events: none;
+        z-index: 1;
+        animation: floatUp 6s linear infinite;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(110vh) rotate(0deg); opacity: 1; }
+        100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+
+    #card {
+        background: rgba(255, 255, 255, 0.95);
+        padding: 25px 20px;
+        border-radius: 25px;
+        text-align: center;
+        box-shadow: 0 15px 50px rgba(255, 77, 109, 0.4);
+        position: relative;
+        z-index: 10;
+        width: 90%;
+        max-width: 380px;
+        min-height: 300px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        transition: all 0.3s ease;
+    }
+
+    .page { display: none; animation: fadeIn 0.8s ease-in; }
+    .active { display: block; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    button {
+        padding: 12px 25px;
+        font-size: 18px;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: 0.3s;
+        font-weight: bold;
+        margin-top: 20px;
+        background: var(--pink);
+        color: white;
+        box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+    }
+
+    #no { 
+        background: white; 
+        color: var(--pink); 
+        border: 2px solid var(--pink); 
+        position: absolute; 
+        transition: 0.2s ease-out;
+    }
+
+#balloon-container {
+    cursor: pointer;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    animation: swing 3s ease-in-out infinite;
+    margin-top: 50px; 
+}
+
+.heart-balloon {
+    width: 100px;
+    height: 100px;
+    background: #ff0000;
+    position: relative;
+    transform: rotate(-45deg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: -10px 10px 30px rgba(255, 77, 109, 0.3);
+}
+
+.heart-balloon::before,
+.heart-balloon::after {
+    content: "";
+    width: 100px;
+    height: 100px;
+    background: #ff0000;
+    border-radius: 50%;
+    position: absolute;
+}
+
+.heart-balloon::before {
+    top: -50px;
+    left: 0;
+}
+
+.heart-balloon::after {
+    top: 0;
+    left: 50px;
+}
+
+.heart-balloon::hidden-string { 
+    content: "";
+    position: absolute;
+    width: 2px;
+    height: 80px;
+    background: rgba(0,0,0,0.1);
+    bottom: -120px;
+    left: 50%;
+    transform: rotate(45deg); 
+}
+
+.balloon-text {
+    transform: rotate(45deg); 
+    color: white;
+    z-index: 10;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+    line-height: 1.2;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+    pointer-events: none; 
+}
+@keyframes swing {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(5deg); }
+}
+    .dolls-container { display: flex; justify-content: center; gap: 20px; margin: 20px 0;  }
+    .doll-gif { height: 150px; width: 150px;animation: bounce 1.2s infinite alternate; }
+
+    @keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-15px); } }
+
+    .quote-container { margin: 15px 0; font-style: italic; color: var(--dark-pink); line-height: 1.5; min-height: 60px; transition: opacity 0.5s; }
+
+    #final-image {
+        width: 100%;
+        max-width: 250px;
+        border-radius: 15px;
+        border: 5px solid white;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        margin-top: 15px;
+    }
+    
+    .floating-emoji {
+        position: fixed;
+        bottom: -50px;
+        font-size: 24px;
+        z-index: 100;
+        animation: emojiFloat 4s linear forwards;
+    }
+
+    @keyframes emojiFloat {
+        to { transform: translateY(-110vh) translateX(50px); opacity: 0; }
+    }
+
+    @media (max-width: 420px) {
+        #card { padding: 20px 15px; }
+        button { font-size: 16px; padding: 10px 20px; }
+        .doll-gif { width: 150px; height: 150px; }
+    }
+    #page2{
+        padding: 10px 10px;
+    }
+    #page2 h2{
+        padding-bottom: 30px;
+    }
+    #page2 p{
+        font-weight: bold;
+        padding-bottom: 50px;
+    }
+</style>
+</head>
+<body>
+
+<audio id="bgMusic" src="./Ellaraiyum Pola Nallaruppom Naala Ringtone Download - MobCup.Com.Co.mp3" loop></audio>
+<div id="bg-layers"></div>
+
+<div id="card">
+    <div id="page1" class="page active">
+        <h1>💖 Will You Be My Valentine?</h1>
+        <div style="height: 150px; position: relative; display: flex; justify-content: center; align-items: center; gap: 20px;">
+            <button id="yes">Yes 💕</button>
+            <button id="no">No 🙈</button>
+        </div>
+    </div>
+
+    <div id="page2" class="page">
+        <h2 style="color: var(--pink);">You made me the happiest!🤞🏼</h2>
+        <p>Catch the love floating by...Every heartbeat whispers your name, and my soul feels at home with you💓</p>
+        <div id="balloon-container" onclick="goToPage(3)">
+            <div class="heart-balloon">
+                <div class="balloon-text">TAP ME<br>HERE 💘</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="page3" class="page">
+        <h1 style="color: var(--pink);">Happy Valentine's Day!🌹</h1>
+        <div class="dolls-container">
+            <img src="./3-1.png" alt="Dancing GIF" class="doll-gif">
+        </div>
+        <div class="quote-container" id="quoteDisplay"></div>
+        <button onclick="goToPage(4)">See a Surprise ✨</button>
+    </div>
+
+    <div id="page4" class="page">
+        <div class="quote" style="font-weight: bold;">If love is a journey, let’s walk it together,
+Say yes, and I’ll choose you forever and ever</div>
+        <img id="final-image" src="./image.jpeg" alt="Our Moment">
+        <h2 style="color: var(--pink);">Shanmu & Aswath</h2>
+        <h2 style="color: var(--pink);">April-15💗</h2>
+    </div>
+</div>
+
+<script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const bgMusic = document.getElementById("bgMusic");
+    const bgLayers = document.getElementById("bg-layers");
+    const quoteDisplay = document.getElementById("quoteDisplay");
+
+    let yesScale = 1;
+
+    function createBgHeart() {
+        const heart = document.createElement("div");
+        heart.className = "bg-heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 2 + 3) + "s";
+        bgLayers.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+    }
+    setInterval(createBgHeart, 500);
+
+    function goToPage(pageNum) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById('page' + pageNum).classList.add('active');
+
+        if(pageNum === 4) {
+            bgMusic.play().catch(e => console.log("Music ready after interaction"));
+            startEmojiRain();
+        }
+    }
+
+    noBtn.addEventListener("mouseover", () => {
+        const x = (Math.random() - 0.5) * 200;
+        const y = (Math.random() - 0.5) * 200;
+        noBtn.style.transform = `translate(${x}px, ${y}px)`;
+        yesScale += 0.15;
+        yesBtn.style.transform = `scale(${yesScale})`;
+    });
+
+    yesBtn.addEventListener("click", () => { goToPage(2); });
+
+    function startEmojiRain() {
+        const emojis = ['❤️', '💖', '💘', '🌸'];
+        setInterval(() => {
+            const e = document.createElement("div");
+            e.className = "floating-emoji";
+            e.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+            e.style.left = Math.random() * 100 + "vw";
+            document.body.appendChild(e);
+            setTimeout(() => e.remove(), 4000);
+        }, 300);
+    }
+
+    const quotes = [
+        "From laughter and secrets, our hearts grew close; what started as friendship has blossomed into a love I never imagined.💖",
+        "You are my today, all of my tomorrows, and everything in between.",
+        "I fell in love with you not for a moment, but for a lifetime.",
+        "You stole my heart, and I'm not asking for it back.",
+        "Every love story is beautiful, but ours is my favorite."
+    ];
+
+    let currentQuote = 0;
+    function showQuote() {
+        quoteDisplay.style.opacity = 0;
+        setTimeout(() => {
+            quoteDisplay.textContent = quotes[currentQuote];
+            quoteDisplay.style.opacity = 1;
+            currentQuote = (currentQuote + 1) % quotes.length;
+        }, 500);
+    }
+    setInterval(showQuote, 4000);
+    showQuote();
+</script>
+</body>
+</html>
